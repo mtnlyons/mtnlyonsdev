@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mtnlyons</title>
+<meta name="description" content="mtnlyons.dev — Erik Lyons. Broadband/fiber infrastructure, Blue Ridge NC.">
+<style>
+  :root {
+    --bg: #282828; --surface: #3c3836; --fg: #ebdbb2;
+    --accent-bright: #8ec07c; --accent-neutral: #689d6a; --accent-faded: #427b58;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: "Space Grotesk", ui-monospace, "DejaVu Sans Mono", monospace;
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  }
+  main { max-width: 42rem; padding: 3rem 1.5rem; width: 100%; }
+  h1 { font-size: 2.4rem; margin: 0 0 .25rem; letter-spacing: -0.02em; text-transform: lowercase; }
+  h1 .cursor { display: inline-block; width: .58em; height: 1em; background: var(--accent-bright); vertical-align: -0.12em; margin-left: .18em; }
+  p.tagline { color: var(--accent-neutral); margin: 0 0 2rem; font-size: 1.05rem; }
+  nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  nav a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--surface); display: block; padding: .5rem 0; }
+  nav a:hover { color: var(--accent-bright); border-bottom-color: var(--accent-bright); }
+  nav a .handle { color: var(--accent-faded); float: right; }
+  footer { margin-top: 2.5rem; color: var(--accent-faded); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>mtnlyons<span class="cursor"></span></h1>
+  <p class="tagline">broadband &amp; fiber infrastructure · Blue Ridge, NC</p>
+  <nav>
+    <ul>
+      <li><a href="https://blog.mtnlyons.dev/">blog <span class="handle">detailed posts →</span></a></li>
+      <li><a href="https://github.com/mtnlyons">github <span class="handle">@mtnlyons</span></a></li>
+      <li><a href="https://www.youtube.com/@mtnlyons">youtube <span class="handle">@mtnlyons</span></a></li>
+      <li><a href="https://x.com/mtnlyons_dev">x <span class="handle">@mtnlyons_dev</span></a></li>
+      <li><a href="https://bsky.app/profile/mtnlyons-dev.bsky.social">bluesky <span class="handle">@mtnlyons-dev</span></a></li>
+      <li><a href="https://mtnlyonsdev.substack.com/">substack <span class="handle">@mtnlyonsdev</span></a></li>
+    </ul>
+  </nav>
+  <footer>scaffold v0 — brand landing in progress · tokens locked in DESIGN.md</footer>
+</main>
+</body>
+</html>
