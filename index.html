@@ -1,47 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-us">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mtnlyons</title>
-<meta name="description" content="mtnlyons.dev — Erik Lyons. Broadband/fiber infrastructure, Blue Ridge NC.">
+<meta name="description" content="Erik Lyons — rural broadband infrastructure, network engineering, and field notes from the Blue Ridge.">
 <style>
-  :root {
-    --bg: #282828; --surface: #3c3836; --fg: #ebdbb2;
-    --accent-bright: #8ec07c; --accent-neutral: #689d6a; --accent-faded: #427b58;
-  }
-  * { box-sizing: border-box; }
-  body {
-    background: var(--bg); color: var(--fg);
-    font-family: "Space Grotesk", ui-monospace, "DejaVu Sans Mono", monospace;
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-  }
-  main { max-width: 42rem; padding: 3rem 1.5rem; width: 100%; }
-  h1 { font-size: 2.4rem; margin: 0 0 .25rem; letter-spacing: -0.02em; text-transform: lowercase; }
-  h1 .cursor { display: inline-block; width: .58em; height: 1em; background: var(--accent-bright); vertical-align: -0.12em; margin-left: .18em; }
-  p.tagline { color: var(--accent-neutral); margin: 0 0 2rem; font-size: 1.05rem; }
-  nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
-  nav a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--surface); display: block; padding: .5rem 0; }
-  nav a:hover { color: var(--accent-bright); border-bottom-color: var(--accent-bright); }
-  nav a .handle { color: var(--accent-faded); float: right; }
-  footer { margin-top: 2.5rem; color: var(--accent-faded); font-size: .85rem; }
+/* FORK A — "Terminal Ridge": precise axis leads. Terminal chrome discipline, mono labels, dense grid.
+   Tokens are the LOCKED C Aqua Bridge set (generated source: brand_tokens_css.py / palettes.json). */
+:root{--bg:#282828;--surface:#3c3836;--fg:#ebdbb2;--bright:#8ec07c;--neutral:#689d6a;--faded:#427b58;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}
+body{background:var(--bg);color:var(--fg);font-family:"Space Grotesk",-apple-system,"DejaVu Sans",sans-serif;font-weight:500;line-height:1.6}
+.mono{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* terminal window chrome — landing-grade, not a blog clone */
+.window{border:1px solid var(--neutral);margin-top:48px;background:var(--bg)}
+.titlebar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--neutral);background:var(--surface)}
+.dot{width:12px;height:12px;background:var(--bright)}
+.dot:nth-child(2){background:var(--neutral)}
+.dot:nth-child(3){background:var(--faded)}
+.titlebar .path{margin-left:8px;font-size:13px;color:var(--fg)}
+.inner{padding:56px 40px 48px}
+
+.promptline{font-size:14px;color:var(--neutral);margin-bottom:28px}
+.promptline b{color:var(--bright);font-weight:700}
+h1.wordmark{font-weight:700;font-size:clamp(56px,9vw,104px);letter-spacing:0;line-height:1;display:flex;align-items:baseline}
+.cursor{display:inline-block;width:.14em;height:.70em;background:var(--bright);margin-left:.18em;transform:translateY(.04em)}
+.tagline{margin-top:24px;font-size:19px;color:var(--fg);max-width:56ch}
+.tagline .tier{color:var(--neutral)}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-block;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--bright);color:var(--bright)}
+.btn:hover{background:var(--bright);color:var(--bg)}
+.btn.solid{background:var(--bright);color:var(--bg)}
+.btn.solid:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+section{padding:56px 0 8px}
+.sec-label{font-size:13px;color:var(--neutral);margin-bottom:20px;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--neutral);border:1px solid var(--neutral)}
+.card{background:var(--surface);padding:24px 22px 28px;display:flex;flex-direction:column}
+.card h3{font-size:19px;font-weight:700;margin-bottom:10px;color:var(--fg)}
+.card p{font-size:15px;color:var(--neutral);flex:1}
+.card .status{display:inline-block;margin-top:16px;align-self:flex-start;font-size:12px;color:var(--bright);border:1px solid var(--faded);padding:3px 8px}
+
+.handles{list-style:none;font-size:15px}
+.handles li{display:flex;gap:14px;padding:10px 0;border-bottom:1px dotted var(--faded)}
+.handles .cmd{color:var(--neutral);min-width:110px}
+.handles a{color:var(--bright);text-decoration:none;font-weight:700}
+.handles a:hover{color:var(--fg)}
+
+footer{margin-top:64px;border-top:1px solid var(--neutral);padding:28px 0 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer .sig{font-size:15px;color:var(--fg)}
+footer .meta{font-size:13px;color:var(--neutral)}
+@media (max-width:820px){.cards{grid-template-columns:1fr}.inner{padding:36px 22px}}
+</style>
+<style>
+/* Self-hosted Space Grotesk (locked T3 face) — local files keep samples deterministic and offline-proof; relative paths work under file:// and any static server. */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;src:url("./assets/fonts/space-grotesk-500.ttf") format("truetype")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;src:url("./assets/fonts/space-grotesk-700.ttf") format("truetype")}
 </style>
 </head>
 <body>
-<main>
-  <h1>mtnlyons<span class="cursor"></span></h1>
-  <p class="tagline">broadband &amp; fiber infrastructure · Blue Ridge, NC</p>
-  <nav>
-    <ul>
-      <li><a href="https://blog.mtnlyons.dev/">blog <span class="handle">detailed posts →</span></a></li>
-      <li><a href="https://github.com/mtnlyons">github <span class="handle">@mtnlyons</span></a></li>
-      <li><a href="https://www.youtube.com/@mtnlyons">youtube <span class="handle">@mtnlyons</span></a></li>
-      <li><a href="https://x.com/mtnlyons_dev">x <span class="handle">@mtnlyons_dev</span></a></li>
-      <li><a href="https://bsky.app/profile/mtnlyons-dev.bsky.social">bluesky <span class="handle">@mtnlyons-dev</span></a></li>
-      <li><a href="https://mtnlyonsdev.substack.com/">substack <span class="handle">@mtnlyonsdev</span></a></li>
+<div class="wrap">
+  <div class="window">
+    <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="path mono">erik@mtnlyons: ~/mtnlyons.dev</span></div>
+    <div class="inner">
+      <p class="promptline mono">$ cat ./mission.txt<br><b>rural broadband infrastructure · network engineering · field notes from the Blue Ridge</b></p>
+      <h1 class="wordmark">mtnlyons<span class="cursor"></span></h1>
+      <p class="tagline">Building and explaining signal over terrain — fiber routes through valleys, networking write-ups, and a homelab that stays honest. <span class="tier mono">// detailed posts live on the blog</span></p>
+      <div class="cta">
+        <a class="btn solid" href="https://blog.mtnlyons.dev/">read the blog →</a>
+        <a class="btn" href="https://www.youtube.com/@mtnlyons">youtube</a>
+        <a class="btn" href="https://github.com/mtnlyons">github</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <p class="sec-label mono">$ ls ./field-notes/</p>
+    <div class="cards">
+      <div class="card"><h3>Fiber over ridgelines</h3><p>Rural broadband build notes from the mountain west — what actually gets pulled through terrain like this.</p><span class="status mono">write-up soon</span></div>
+      <div class="card"><h3>Why your ping is lying</h3><p>Networking explainers with measurements, not vibes. Routing, latency, and the occasional packet-level rabbit hole.</p><span class="status mono">write-up soon</span></div>
+      <div class="card"><h3>Homelab, self-hosted</h3><p>Infrastructure notes from a 125 GB unified-memory box: local ML, privacy tooling, and keeping services alive.</p><span class="status mono">write-up soon</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-label mono">$ follow --all-platforms</p>
+    <ul class="handles mono">
+      <li><span class="cmd">youtube →</span><a href="https://www.youtube.com/@mtnlyons">@mtnlyons</a></li>
+      <li><span class="cmd">x →</span><a href="https://x.com/mtnlyons_dev">@mtnlyons_dev</a></li>
+      <li><span class="cmd">substack →</span><a href="https://mtnlyonsdev.substack.com">@mtnlyonsdev</a></li>
+      <li><span class="cmd">bluesky →</span><a href="https://bsky.app/profile/mtnlyons-dev.bsky.social">@mtnlyons-dev</a></li>
+      <li><span class="cmd">github →</span><a href="https://github.com/mtnlyons">mtnlyons</a></li>
     </ul>
-  </nav>
-  <footer>scaffold v0 — brand landing in progress · tokens locked in DESIGN.md</footer>
-</main>
+  </section>
+
+  <footer>
+    <span class="sig mono">mtnlyons<span style="display:inline-block;width:.14em;height:.70em;background:var(--bright);margin-left:.18em;transform:translateY(.04em)"></span></span>
+    <span class="meta mono">Sparta, Blue Ridge · signal over terrain</span>
+  </footer>
+</div>
 </body>
 </html>
