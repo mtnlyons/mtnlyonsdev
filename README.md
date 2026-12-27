@@ -15,4 +15,4 @@ Brand tokens (locked 2026-12-24/26, canonical ledger in the private vault at `Ma
 
 Type direction: Space Grotesk lowercase (primary), monospace + cursor block (backup). Voice: precise · nonsensical · hopeful.
 
-Current state: scaffold v0 (`index.html`) proving the deploy pipeline; full landing design pending.
+Current state: fork A (terminal-ridge) adopted as the main landing lineage per owner selection 2026-12-27 (commit `33e683a`); Space Grotesk 500/700 vendored under `assets/fonts/` (SIL OFL 1.1, license in `OFL.txt`) so fork A's relative font URLs resolve in production. Mascot placement (M1/M2/M3 options awaiting owner pick) and the final generated-token build are pending — @polly pipeline replaces index.html again by design.
